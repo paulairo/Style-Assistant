@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <header id="site-header">
+        <div class="container d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <div class="logo"><a href="/">ShopGeelong</a></div>
+            <div class="header-icons d-flex gap-2"><a href="/cart"><span>🛒</span><span>Cart</span><span
+                        class="cart-badge">{{CART_COUNT}}</span></a></div>
+        </div>
+    </header>
+    <main class="container mt-4">
+        <h1 class="section-heading">Shopping Cart</h1>
+        <div class="row">
+            <div class="col" style="width:66%">{{CART_ITEMS_HTML}}</div>
+            <div class="col" style="width:34%">
+                <div class="order-summary-box">
+                    <h3>Order Summary</h3>
+                    <p>Subtotal: ${{SUBTOTAL}}</p>
+                    <p>Shipping: {{SHIPPING_LABEL}}</p>
+                    <hr>
+                    <p><strong>Total: ${{TOTAL}}</strong></p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <div id="sa-overlay" aria-hidden="true"></div>
+    <aside id="style-assistant-panel" role="dialog" aria-modal="true" aria-labelledby="assistantTitle">
+        <div class="sa-header">
+            <div>
+                <h2 id="assistantTitle">✨ Smart Style Assistant</h2>
+                <p>Real outfit suggestions from a much larger catalog</p>
+            </div><button class="sa-close" aria-label="Close">✕</button>
+        </div>
+        <div class="sa-progress-wrap">
+            <div class="sa-progress-dots">
+                <div class="sa-dot active"></div>
+                <div class="sa-dot"></div>
+                <div class="sa-dot"></div>
+                <div class="sa-dot"></div>
+                <div class="sa-dot"></div>
+            </div>
+            <p class="sa-progress-label">Step 1 of 5</p>
+        </div>
+        <div class="sa-body">
+            <div class="sa-question visible">
+                <p class="sa-q-title">Who are you shopping for?</p>
+                <div class="sa-options"><button class="sa-option" data-pref="gender"
+                        data-value="men">Men</button><button class="sa-option" data-pref="gender"
+                        data-value="women">Women</button><button class="sa-option" data-pref="gender"
+                        data-value="all">Show Both</button></div>
+            </div>
+            <div class="sa-question">
+                <p class="sa-q-title">What is the occasion?</p>
+                <div class="sa-options"><button class="sa-option" data-pref="occasion"
+                        data-value="casual">Casual</button><button class="sa-option" data-pref="occasion"
+                        data-value="formal">Formal</button><button class="sa-option" data-pref="occasion"
+                        data-value="party">Party</button><button class="sa-option" data-pref="occasion"
+                        data-value="date">Date Night</button><button class="sa-option" data-pref="occasion"
+                        data-value="beach">Beach</button><button class="sa-option" data-pref="occasion"
+                        data-value="work">Work</button></div>
+            </div>
+            <div class="sa-question">
+                <p class="sa-q-title">What is your budget for the full look?</p>
+                <div class="sa-options"><button class="sa-option" data-pref="budget" data-value="120">Under
+                        $120</button><button class="sa-option" data-pref="budget"
+                        data-value="220">$120–$220</button><button class="sa-option" data-pref="budget"
+                        data-value="350">$220–$350</button><button class="sa-option" data-pref="budget"
+                        data-value="9999">No Limit</button></div>
+            </div>
+            <div class="sa-question">
+                <p class="sa-q-title">Which style feels right?</p>
+                <div class="sa-options"><button class="sa-option" data-pref="style"
+                        data-value="minimal">Minimal</button><button class="sa-option" data-pref="style"
+                        data-value="bold">Bold</button><button class="sa-option" data-pref="style"
+                        data-value="classic">Classic</button><button class="sa-option" data-pref="style"
+                        data-value="streetwear">Streetwear</button><button class="sa-option" data-pref="style"
+                        data-value="boho">Boho</button><button class="sa-option" data-pref="style"
+                        data-value="classy">Classy</button></div>
+            </div>
+            <div class="sa-question">
+                <p class="sa-q-title">What size do you usually wear?</p>
+                <div class="sa-options"><button class="sa-option" data-pref="size" data-value="XS">XS</button><button
+                        class="sa-option" data-pref="size" data-value="S">S</button><button class="sa-option"
+                        data-pref="size" data-value="M">M</button><button class="sa-option" data-pref="size"
+                        data-value="L">L</button><button class="sa-option" data-pref="size"
+                        data-value="XL">XL</button><button class="sa-option" data-pref="size" data-value="ONE">Any / One
+                        Size</button></div>
+            </div>
+            <div class="sa-loading" aria-live="polite">
+                <div class="sa-spinner"></div>
+                <p>Styling your look…</p>
+            </div>
+            <div class="sa-results">
+                <div class="look-summary" id="sa-look-summary"></div>
+                <div class="look-grid" id="sa-look-grid"></div>
+                <div style="margin-top:12px;display:grid;gap:10px"><button class="sa-add-all-btn"
+                        id="sa-add-all-btn">🛍️ Add Entire Look to Cart</button><button class="sa-redo-btn"
+                        id="sa-redo-btn">🔄 Try a Different Look</button></div>
+            </div>
+        </div>
+    </aside><button id="style-assistant-fab">✨ Style Me!</button>
+    <div id="sa-toast"
+        style="position:fixed;bottom:90px;right:28px;background:#222;color:#fff;padding:12px 20px;border-radius:8px;font-size:.9rem;font-weight:600;z-index:3000;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none">
+    </div>
+    <script src="/style-assistant.js"></script>
+</body>
+
+</html>
